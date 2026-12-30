@@ -1,74 +1,59 @@
-# Muse Python 3.13 Programming Methodology — Demostración
+# Muse Programación Python 3.13 — Edición Base
 
 [English](README.md)
 
-Metodología de trabajo para un agente de IA que programa en
-Python 3.13, contrastada también en Python 3.14. Este repositorio
-es una demostración: muestra el problema y resultados
-medibles con proyectos de muestra ejecutables. La beta no está incluida.
+La edición base de una metodología de programación para un agente de
+IA en Python 3.13, para proyectos pequeños. Es usable tal como está
+publicada: descarga un paquete y dáselo a tu agente.
+
+## Descarga el paquete base
+
+- Español: [`base/skill-python-3.13-base-español.zip`](base/skill-python-3.13-base-español.zip)
+- English: [`base/skill-python-3.13-base-english.zip`](base/skill-python-3.13-base-english.zip)
+
+Cada paquete es autónomo: metodología (explica), proceso (ejecuta),
+criterios base (evalúan) y dos skills de apoyo, más los resultados
+medidos.
 
 ## El problema
 
-El código generado por IA suele funcionar en el caso feliz y
-fallar en las fronteras. Además, cada «mejora» posterior puede
-cambiar en silencio un resultado ya aprobado. Que los tests estén
-en verde no evita ninguna de las dos cosas.
+El código generado por IA suele funcionar en el camino feliz y fallar
+en los bordes. Las «mejoras» posteriores también pueden cambiar en
+silencio un resultado ya aprobado. Los tests verdes no evitan ninguno
+de los dos fallos.
 
-## Resultados medibles
+## Resultados medidos con la edición base
 
-| Caso incluido | Tipo | Tests | Resultado |
-|---|---|---|---|
-| Gestor de tareas | CLI + JSON | 5/5 en 3.13 y 3.14 | 20 procesos × 5 rondas sin pérdida de datos; misma salida de demo en ambas versiones |
-| Generador de sitio estático | generación/incremental | 14/14 en 3.13 y 3.14 | 10.001 páginas en 6,14 s; sin cambios, 0 reconstruidas en 1,99 s |
+| Proyecto construido con la base | Tests | Resultado |
+|---|---|---|
+| Analizador de gastos (CLI CSV) | 9/9, ruff limpio | 100.000 filas en 0,478 s; la revisión básica halló caída con `NaN`, `Infinity` envenenando el total y fechas corruptas |
+| Analizador de logs | 10/10, ruff limpio | 100.000 líneas en 0,72–0,96 s, 13,1 MB RSS; 4 fallos reales en revisión básica |
+| Generador de reportes Excel | 15/15 | Fórmulas vivas verificadas recalculando con LibreOffice; 100.000 filas en 7,65 s, archivo de 2,7 MB; inyección de fórmulas desde CSV hallada y corregida |
 
-En ambos casos la revisión encontró fallos reales en código cuyos
-tests ya estaban en verde, y el resultado medido se mantuvo.
+En todos los casos la primera versión se conservó con huella, la
+revisión básica halló fallos reales en código con tests ya verdes y la
+salida de ejemplo se verificó idéntica tras las correcciones. Los
+límites están declarados en cada informe; no se promete ningún
+resultado.
 
-Ejemplo antes/después (sitio estático): 434 líneas / 7 tests en la
-primera versión → 626 líneas / 14 tests en la versión final, con
-la misma salida del ejemplo en 3.13 y 3.14 (este repo fija 3.13).
+## Base vs. edición completa
 
-## Proyectos de muestra
+La base cubre construir, medir, una revisión básica y entregar con
+límites declarados, para proyectos pequeños. La edición completa
+agrega lo que la base deja fuera a propósito: auditoría profunda con
+baterías de ataque, segunda ronda de revisión en contexto fresco,
+validación independiente, módulos por disparador para trabajo de mayor
+riesgo (pagos, multiusuario, tiempo real, archivos grandes, búsqueda,
+mensajería, recuperación) y criterios completos por fase. Esas partes
+no se detallan aquí.
 
-- [`samples/gestor-tareas-python`](samples/gestor-tareas-python) —
-  gestor de tareas. Ejecutar: `uv run --python 3.13 python -m
-  unittest test_gestor_tareas`.
-- [`samples/prueba-sitio-estatico-python`](samples/prueba-sitio-estatico-python)
-  — generador de sitio estático con reconstrucción incremental y
-  detección de enlaces rotos. Tests igual (`test_sitio`).
+## Otras ediciones base
 
-Cada muestra incluye un informe en español (`INFORME.md`) y en
-inglés (`REPORT.md`) con sus cifras y límites.
-
-## También probado por otro agente
-
-El proceso escrito lo aplicó Claude, otro agente, a un inspector de
-CSV nuevo: 11/11 pruebas, 1.000.000 de filas medidas, 4 fallos
-reales hallados y corregidos, limitaciones declaradas en su propio
-informe. Mira el [repositorio central](https://github.com/ghosrtbar/muse-programming-methodology/tree/main/claude-tests).
-
-## Limitaciones, con honestidad
-
-- La revisión no sustituye fuzzing, revisión humana ni pruebas en
-  el entorno real.
-- Aplicar el proceso entero a un programa trivial puede ser
-  sobrecoste.
-- Comparar resultados exige una salida determinista o comparable.
-- No garantiza rendimiento ni ausencia de fallos.
-
-## Demostración frente a la beta
-
-Esta demo muestra el problema, resultados y dos
-muestras ejecutables. La beta contiene la metodología. Está organizada por función —la metodología explica, el proceso ejecuta, los criterios evalúan— con paquetes separados y autónomos por idioma. No se detalla aquí y seguirá expandiéndose.
-
-## Otras demos
 - [Rust](https://github.com/ghosrtbar/muse-rust-programming-methodology)
 - [Python 3.13](https://github.com/ghosrtbar/muse-python-313-programming-methodology)
 - [Python 3.14](https://github.com/ghosrtbar/muse-python-314-programming-methodology)
-
-La beta: próximamente.
+- [Repositorio central](https://github.com/ghosrtbar/muse-programming-methodology)
 
 ## Licencia
 
-No se concede licencia sobre esta demostración: todos los
-derechos reservados.
+No se concede licencia: todos los derechos reservados.
